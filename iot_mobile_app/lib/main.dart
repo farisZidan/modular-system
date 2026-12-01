@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'providers/sensor_provider.dart';
 import 'shared/theme.dart';
-
 import 'widgets/status_card.dart';
 
 void main() {
@@ -37,8 +35,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<SensorProvider>().fetchAndSyncData();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final provider = context.read<SensorProvider>();
+      await provider.login();
+      await provider.fetchAndSyncData();
     });
   }
 

@@ -26,6 +26,9 @@ class SensorProvider with ChangeNotifier {
   List<Sensor> get sensors => _sensors;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  Future<void> login() async {
+    await _apiService.login('admin', 'password123');
+  }
   Future<void> fetchAndSyncData() async {
     _isLoading = true;
     _errorMessage = null;

@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { LightControlService } from './application/light-control.service';
 import { LightControlController } from './infrastructure/light-control/light-control.controller';
+import { LightControlService } from './application/light-control.service';
 
 @Module({
-  providers: [LightControlService],
-  controllers: [LightControlController]
+  controllers: [LightControlController],
+  providers: [LightControlService]
 })
 export class LightControlModule {}

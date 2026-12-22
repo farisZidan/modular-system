@@ -1,6 +1,7 @@
 // src/sensor/sensor.service.ts
 import { Injectable } from '@nestjs/common';
 import { SensorData } from '../domain/sensor.entity';
+
 @Injectable()
 export class SensorService {
   // Simulasi pengambilan data dari database/IoT

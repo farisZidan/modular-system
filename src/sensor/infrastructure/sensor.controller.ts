@@ -2,11 +2,11 @@
 import { Controller, Get, UseGuards } from '@nestjs/common'; // Tambahkan
 UseGuards;
 import { AuthGuard } from '@nestjs/passport'; // Tambahkan AuthGuard
-import { SensorService } from '../../application/sensor.service';
+import { SensorService } from '../application/sensor.service';
 
 
 @Controller('sensor')
-@UseGuards(AuthGuard('jwt')) // Menerapkan keamanan untuk seluruh endpoint di kelas ini
+// @UseGuards(AuthGuard('jwt')) // Menerapkan keamanan untuk seluruh endpoint di kelas ini
 export class SensorController {
   constructor(private readonly sensorService: SensorService) {}
   // Endpoint khusus untuk Mobile (Kini Terproteksi)
